@@ -1,0 +1,4 @@
+// WinUI Notes 应用程序图标资源
+// Windows 取主图标时优先使用 ID 最小的 RT_GROUP_ICON，这里固定为 1。
+
+1 ICON "Assets\\WinUINotes.ico"

@@ -1,0 +1,47 @@
+namespace WinUINotes
+{
+    [default_interface]
+    runtimeclass MainWindow : Microsoft.UI.Xaml.Window
+    {
+        MainWindow();
+    }
+
+    runtimeclass AllNotesPage : Microsoft.UI.Xaml.Controls.Page
+    {
+        AllNotesPage();
+        void RefreshNotes();
+    }
+
+    runtimeclass NotePage : Microsoft.UI.Xaml.Controls.Page
+    {
+        NotePage();
+        void FocusEditor();
+    }
+}
+
+namespace WinUINotes.Models
+{
+    [Microsoft.UI.Xaml.Data.Bindable]
+    [default_interface]
+    runtimeclass Note
+    {
+        Note();
+
+        String Filename;
+        String Text;
+        Windows.Foundation.DateTime Date;
+        String DateText{ get; };
+
+        Windows.Foundation.IAsyncAction SaveAsync();
+        Windows.Foundation.IAsyncAction DeleteAsync();
+    }
+
+    [default_interface]
+    runtimeclass AllNotes
+    {
+        AllNotes();
+
+        Windows.Foundation.Collections.IObservableVector<Note> Notes{ get; };
+        Windows.Foundation.IAsyncAction LoadNotesAsync();
+    }
+}
